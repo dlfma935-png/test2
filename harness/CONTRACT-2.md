@@ -37,7 +37,7 @@
 - 건드리지 않을 파일: bakery/settings.py(할인율 값 — 제약 3) · catalog/templatetags/bakery_format.py · templates/catalog/*.html(제약 4) · catalog/views.py · catalog/models.py · reservations/ · seed · bakery/diagnostics.py
 - 함께 영향받는 화면: 목록 · 상세 · 장바구니 · 주문 완료와 모든 화면 머리글의 헤더 배너
 - 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 5개를 바꾸면 다섯 화면의 회원가 · 정가 · 줄 금액 · 합계와 배너 문구가 영향을 받는다.
-- 자세한 분석: `notes/analysis-2.md`
+- 자세한 분석: `notes/diagnosis-2.md`(경로 B — /diagnosing-bugs 진단)
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
 
