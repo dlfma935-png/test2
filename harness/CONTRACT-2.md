@@ -31,12 +31,12 @@
 
 「함께 영향받는 화면」 = 바꿀 코드를 함께 쓰는 다른 화면이다(예: 문제 1에서는 상품 상세의 별점 · 홈의 종류 메뉴).
 
-- 원인:
-- 추천 방법과 이유:
-- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만):
-- 건드리지 않을 파일:
-- 함께 영향받는 화면:
-- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표):
+- 원인: 회원가 규칙을 맡은 모듈이 없어 네 곳에 사본이 흩어졌고, 장바구니 사본만 10원 단위로 반올림한다(`catalog/shop_views.py:70` — 4,350 × 0.9 = 3,915 → 3,920원). 장바구니 · 주문 · 배너는 설정을 읽지 않고 `0.9` · 「10%」를 직접 적어(`shop_views.py:70` · `:92` · `templates/partials/header_extra.html:11`) 15%로 바꾸면 2/5 화면만 따라간다. 진단: `notes/diagnosis-2.md`(가설 5개 중 1 · 2 · 3이 맞고 4 · 5는 틀림).
+- 추천 방법과 이유: 깊은 모듈 `catalog/pricing.py` 하나에 할인율 읽기와 회원가 계산(할인율 0이면 정가, 아니면 10원 미만 버림)을 두고, 목록 필터 · 상세 · 장바구니 · 주문 · 배너(컨텍스트 프로세서)가 모두 그것을 부른다. 설정 참조 1곳 · 하드코딩 0곳이 되고, 표시 형식 · 화면 구성은 그대로다.
+- 바꿀 파일(이 파일만 수정 스킬이 고친다 — 경로만): catalog/pricing.py · catalog/shop_views.py · catalog/templatetags/member.py · catalog/context_processors.py · templates/partials/header_extra.html
+- 건드리지 않을 파일: bakery/settings.py(할인율 값 — 제약 3) · catalog/templatetags/bakery_format.py · templates/catalog/*.html(제약 4) · catalog/views.py · catalog/models.py · reservations/ · seed · bakery/diagnostics.py
+- 함께 영향받는 화면: 목록 · 상세 · 장바구니 · 주문 완료와 모든 화면 머리글의 헤더 배너
+- 영향 요약(한 문장 — 기능마다의 근거는 아래 「영향 범위」 표): 파일 5개를 바꾸면 다섯 화면의 회원가 · 정가 · 줄 금액 · 합계와 배너 문구가 영향을 받는다.
 - 자세한 분석: `notes/analysis-2.md`
 
 ## 지킬 기능 (회귀 테스트: 고치기 전후 모두 통과)
